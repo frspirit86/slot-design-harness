@@ -1,0 +1,14 @@
+{
+  "rows": 3,
+  "reel_length": 32,
+  "free_spins": 10,
+  "free_spin_multiplier": 2,
+  "targets": {
+    "rtp": [0.945, 0.955],
+    "free_spin_interval": [120, 180],
+    "hit_rate": [0.25, 0.35],
+    "volatility": [5.5, 6.5],
+    "profit_rate_min": 0.15,
+    "bust_rate_max": 0.20
+  }
+}

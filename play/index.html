@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>용호 슬롯: 배당 비교 플레이</title>
+<style>
+:root{--felt:#17483d;--felt2:#0f362e;--bone:#f6f0e1;--edge:#cdbf9d;--ink:#1d2a27;--mute:#5d6b66;
+--red:#b5301d;--paper:#fff;--rule:#dde3df;--page:#eef2ef;--before:#257de0;--after:#f47230;--cell:clamp(54px,12.6vw,104px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.5 "Pretendard","Malgun Gothic",system-ui,sans-serif}
+main{max-width:1180px;margin:0 auto;padding:24px 16px 56px;display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px;align-items:start}
+h1{font-size:22px;margin:0}h2{font-size:17px;margin:0 0 10px}
+header{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}
+button{font:inherit;color:var(--ink);cursor:pointer;border:1px solid #b9c4be;background:var(--paper);border-radius:8px;padding:9px 14px;min-height:42px}
+button:hover:not(:disabled){border-color:var(--ink)}button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid #257de0;outline-offset:2px}
+.seg{display:flex}.seg button{border-radius:0;margin-left:-1px}.seg button:first-child{border-radius:8px 0 0 8px;margin:0}.seg button:last-child{border-radius:0 8px 8px 0}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.machine{background:var(--felt);border-radius:14px;padding:18px;color:#fff}
+.top{display:flex;justify-content:space-between;gap:12px;margin-bottom:14px}
+.top div{font-size:14px;color:#c9dbd4}.top b{display:block;font-size:24px;color:#fff;font-variant-numeric:tabular-nums;line-height:1.25}
+.window{position:relative;width:max-content;max-width:100%;margin:0 auto;background:var(--felt2);padding:6px;border-radius:10px}
+.reels{display:flex;gap:6px}
+.reel{width:var(--cell);height:calc(var(--cell)*3);overflow:hidden}
+.tile{height:var(--cell);padding:3px 0}
+.tile i{display:flex;height:100%;flex-direction:column;align-items:center;justify-content:center;font-style:normal;background:var(--bone);border-bottom:4px solid var(--edge);border-radius:7px;font:700 calc(var(--cell)*.52)/1 "Batang","Noto Serif KR",serif;transition:opacity .15s}
+.tile small{font:700 calc(var(--cell)*.125)/1.3 "Malgun Gothic",sans-serif}
+.DRAGON{color:#b5301d}.TIGER{color:#a65a00}.CRANE{color:#1f5fa8}.TURTLE{color:#1c7048}.A,.K,.Q,.J{color:#4a534f}
+.tile .WILD{background:#b5301d;color:#fff;border-color:#7e1d10}.tile .SCATTER{background:#f0b93a;color:#5b2100;border-color:#b98512}
+.dim .tile i{opacity:.38}.dim .tile.hit i{opacity:1}
+svg.lines{position:absolute;inset:6px;width:calc(100% - 12px);height:calc(100% - 12px);pointer-events:none}
+.lines polyline{fill:none;stroke:#fff;stroke-width:5;stroke-linejoin:round;stroke-linecap:round;opacity:.9}
+.result{min-height:116px;text-align:center;padding:14px 0 6px}
+.result strong{display:block;font-size:24px;line-height:1.3;font-variant-numeric:tabular-nums}
+.result span{font-size:15px;color:#c9dbd4}
+.result.r-gain strong{color:#ffd566}.result.r-big strong{font-size:34px;color:#ffd566}.result.r-huge strong{font-size:46px;color:#ffd566}
+.free .machine{background:#6f2015}.free .window{background:#4b130b}.free .top div,.free .result span{color:#f0d3cb}
+.controls{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+#spin{background:#ffd566;border-color:#ffd566;color:#2a1c00;font-weight:700;min-width:150px;font-size:18px}
+.panel{background:var(--paper);border-radius:12px;padding:18px;margin-bottom:16px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:15px}
+th,td{padding:6px 4px;border-bottom:1px solid var(--rule);text-align:right;font-weight:400}th:first-child{text-align:left}thead th{color:var(--mute);font-size:14px}
+td.chg{font-weight:700}
+.note{color:var(--mute);font-size:14px;margin:8px 0 0}
+#summary{grid-column:1/-1}.sum{display:grid;grid-template-columns:minmax(0,3fr) minmax(280px,2fr);gap:28px}
+.key{display:inline-block;width:18px;height:3px;vertical-align:middle;margin-right:6px}
+.chart{position:relative}.chart svg{display:block;width:100%;height:auto}.chart text{font-size:13px;fill:#666}
+#tip{position:absolute;top:0;pointer-events:none;background:#fff;border:1px solid #b9c4be;border-radius:6px;padding:6px 10px;font-size:14px;white-space:nowrap}
+form{display:grid;gap:10px;margin-top:18px;max-width:720px}form label{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+select,textarea{font:inherit;padding:8px;border:1px solid #b9c4be;border-radius:8px;background:#fff;color:inherit}textarea{width:100%;min-height:70px}
+[hidden]{display:none!important}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}.sum{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.machine{padding:12px 8px}.reels{gap:3px}:root{--cell:16.2vw}.top b{font-size:19px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>용호 슬롯: 배당 비교 플레이</h1>
+  <div class="seg" role="group" aria-label="배당표">
+    <button data-table="before">이전 배당</button><button data-table="after">새 배당</button>
+  </div>
+</header>
+<section>
+  <div class="machine">
+    <div class="top"><div>재화<b id="bal"></b></div><div id="freebox" hidden>프리스핀 (당첨 2배)<b id="free"></b></div><div style="text-align:right">세션 스핀<b id="count"></b></div></div>
+    <div class="window"><div class="reels" id="reels"></div><svg class="lines" id="lines" viewBox="0 0 500 300" preserveAspectRatio="none" aria-hidden="true"></svg></div>
+    <div class="result" id="result" aria-live="polite"></div>
+    <div class="controls">
+      <button id="spin">돌리기 (20)</button><button id="auto" aria-pressed="false">자동</button><button id="fast" aria-pressed="false">빠르게</button><button id="skip">끝까지 계산</button>
+    </div>
+  </div>
+  <p class="note">스페이스바로도 돌릴 수 있습니다. 배당표를 바꾸면 <b>같은 릴 순서로 처음부터</b> 다시 시작합니다. 재화 2,000으로 시작해 300스핀을 채우거나 재화가 20 아래로 떨어지면 세션이 끝납니다.</p>
+  <button id="newseed" style="margin-top:12px">새 릴 순서로 시작</button> <span class="note" id="seedlabel"></span>
+</section>
+<aside>
+  <div class="panel"><h2>이번 세션</h2><table><tbody id="stats"></tbody></table></div>
+  <div class="panel"><h2 id="payname"></h2><table><thead><tr><th>심볼</th><th>3개</th><th>4개</th><th>5개</th></tr></thead><tbody id="pays"></tbody></table>
+  <p class="note">20라인 전부에 1씩 걸어 한 번에 20을 씁니다. 굵은 숫자는 두 배당표가 다른 칸입니다. 萬은 福을 뺀 모든 심볼을 대신하고 2, 3, 4번 릴에만 나옵니다. 福이 3개 이상이면 프리스핀 10회입니다.</p></div>
+</aside>
+<section class="panel" id="summary" hidden>
+  <h2 id="sumtitle"></h2>
+  <div class="sum">
+    <div><div class="note" style="margin:0 0 6px"><span class="key" style="background:var(--before)"></span>이전 배당 &nbsp; <span class="key" style="background:var(--after)"></span>새 배당 &nbsp; 스핀별 남은 재화</div><div class="chart" id="chart"></div></div>
+    <div><table><thead><tr><th>같은 릴 순서의 결과</th><th>이전 배당</th><th>새 배당</th></tr></thead><tbody id="cmp"></tbody></table></div>
+  </div>
+  <form id="form">
+    <h2 style="margin:0">플레이 느낌 기록</h2>
+    <label>크게 터지는 맛이 있었다 <select name="big"></select></label>
+    <label>당첨이 자주 온다고 느꼈다 <select name="often"></select></label>
+    <label>재화가 줄어드는 속도가 견딜 만했다 <select name="drain"></select></label>
+    <label>한 세션 더 하고 싶다 <select name="again"></select></label>
+    <textarea name="memo" aria-label="메모" placeholder="기억에 남는 순간이나 답답했던 구간"></textarea>
+    <div><button type="submit">기록 저장</button> <button type="button" id="copy">전체 기록 복사</button> <span class="note" id="saved" role="status"></span></div>
+  </form>
+</section>
+</main>
+<script>
+const DATA = {"hash": "8704049f0b68698b", "strips": [["A", "K", "SCATTER", "J", "TIGER", "TURTLE", "K", "DRAGON", "CRANE", "J", "Q", "TURTLE", "J", "Q", "A", "DRAGON", "J", "Q", "CRANE", "TURTLE", "TIGER", "J", "K", "Q", "A", "K", "CRANE", "A", "Q", "J", "K", "Q"], ["WILD", "SCATTER", "A", "CRANE", "J", "A", "Q", "K", "DRAGON", "TURTLE", "TIGER", "J", "CRANE", "Q", "TIGER", "TURTLE", "J", "A", "TIGER", "TURTLE", "DRAGON", "TIGER", "TURTLE", "CRANE", "K", "TIGER", "TURTLE", "A", "DRAGON", "CRANE", "K", "DRAGON"], ["TIGER", "K", "Q", "CRANE", "DRAGON", "Q", "J", "K", "TIGER", "A", "TURTLE", "CRANE", "TIGER", "SCATTER", "J", "CRANE", "K", "J", "TURTLE", "A", "DRAGON", "TURTLE", "TIGER", "DRAGON", "Q", "WILD", "K", "CRANE", "A", "DRAGON", "TURTLE", "A"], ["J", "Q", "TIGER", "J", "DRAGON", "Q", "TIGER", "J", "A", "K", "TURTLE", "J", "TIGER", "Q", "DRAGON", "CRANE", "TURTLE", "Q", "WILD", "SCATTER", "TURTLE", "CRANE", "A", "Q", "K", "A", "CRANE", "J", "K", "TURTLE", "A", "K"], ["DRAGON", "K", "A", "DRAGON", "CRANE", "Q", "TURTLE", "CRANE", "J", "TIGER", "CRANE", "A", "TIGER", "SCATTER", "A", "K", "CRANE", "TURTLE", "Q", "J", "K", "Q", "J", "A", "Q", "TURTLE", "J", "K", "TIGER", "J", "TURTLE", "Q"]], "lines": [[1, 1, 1, 1, 1], [0, 0, 0, 0, 0], [2, 2, 2, 2, 2], [0, 1, 2, 1, 0], [2, 1, 0, 1, 2], [0, 0, 1, 2, 2], [2, 2, 1, 0, 0], [1, 0, 0, 0, 1], [1, 2, 2, 2, 1], [1, 0, 1, 2, 1], [1, 2, 1, 0, 1], [0, 1, 1, 1, 0], [2, 1, 1, 1, 2], [0, 1, 0, 1, 0], [2, 1, 2, 1, 2], [1, 1, 0, 1, 1], [1, 1, 2, 1, 1], [0, 0, 2, 0, 0], [2, 2, 0, 2, 2], [0, 2, 2, 2, 0]], "rows": 3, "freeSpins": 10, "freeMult": 2, "tables": {"before": {"name": "이전 배당", "pays": {"DRAGON": {"3": 75, "4": 250, "5": 1500}, "TIGER": {"3": 60, "4": 200, "5": 800}, "CRANE": {"3": 40, "4": 120, "5": 400}, "TURTLE": {"3": 30, "4": 80, "5": 300}, "A": {"3": 20, "4": 50, "5": 200}, "K": {"3": 20, "4": 40, "5": 150}, "Q": {"3": 15, "4": 30, "5": 100}, "J": {"3": 15, "4": 30, "5": 100}}, "scatter": {"3": 2, "4": 10, "5": 50}, "rtp": 0.952941499760369, "check": {"total": 942095, "triggers": 352, "digest": 2503940261}}, "after": {"name": "새 배당", "pays": {"DRAGON": {"3": 40, "4": 500, "5": 5000}, "TIGER": {"3": 30, "4": 300, "5": 2000}, "CRANE": {"3": 25, "4": 200, "5": 800}, "TURTLE": {"3": 20, "4": 80, "5": 300}, "A": {"3": 20, "4": 50, "5": 200}, "K": {"3": 20, "4": 40, "5": 150}, "Q": {"3": 15, "4": 30, "5": 100}, "J": {"3": 15, "4": 30, "5": 100}}, "scatter": {"3": 2, "4": 10, "5": 50}, "rtp": 0.9482871794030981, "check": {"total": 917710, "triggers": 352, "digest": 3072125014}}}, "check": {"seed": 20261226, "spins": 50000}};
+
+// ---- 게임 규칙 (화면과 무관한 순수 함수) ----
+const BET = DATA.lines.length, START = BET * 100, MAX_SPINS = 300;
+function rngFrom(seed){
+  let a = seed | 0;
+  return () => { a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), a | 1);
+    t = (t + Math.imul(t ^ (t >>> 7), t | 61)) ^ t; return (t ^ (t >>> 14)) >>> 0; };
+}
+function judge(stops, table){
+  const at = (reel, row) => { const s = DATA.strips[reel]; return s[(stops[reel] + row) % s.length]; };
+  const wins = []; let pay = 0;
+  DATA.lines.forEach((line, index) => {
+    const sym = at(0, line[0]);
+    if (sym === 'SCATTER') return;
+    let n = 1;
+    while (n < 5 && (at(n, line[n]) === sym || at(n, line[n]) === 'WILD')) n++;
+    if (n >= 3) { const p = table.pays[sym][n]; pay += p; wins.push({sym, n, index, pay: p}); }
+  });
+  const scatters = [];
+  for (let r = 0; r < 5; r++) for (let y = 0; y < DATA.rows; y++) if (at(r, y) === 'SCATTER') scatters.push([r, y]);
+  if (scatters.length >= 3) pay += table.scatter[scatters.length] * BET;
+  return {stops, wins, scatters, pay, trigger: scatters.length >= 3};
+}
+function paidSpin(rng, table){
+  const roll = () => DATA.strips.map(s => Math.floor(rng() * s.length / 4294967296));
+  const rounds = [judge(roll(), table)];
+  let left = rounds[0].trigger ? DATA.freeSpins : 0, total = rounds[0].pay;
+  while (left) {
+    left--;
+    const r = judge(roll(), table);
+    r.free = true; r.pay *= DATA.freeMult; r.wins.forEach(w => w.pay *= DATA.freeMult);
+    if (r.trigger) left += DATA.freeSpins;
+    r.left = left; total += r.pay; rounds.push(r);
+  }
+  return {rounds, total};
+}
+function newStats(){ return {spins:0, balance:START, hits:0, profit:0, even:0, best:0, free:0, dry:0, longest:0, series:[START]}; }
+function record(s, spin){
+  s.spins++; s.balance += spin.total - BET; s.series.push(s.balance);
+  if (spin.total) { s.hits++; s.dry = 0; } else s.longest = Math.max(s.longest, ++s.dry);
+  if (spin.total > BET) s.profit++; if (spin.total === BET) s.even++;
+  if (spin.rounds.length > 1) s.free++;
+  s.best = Math.max(s.best, spin.total);
+}
+const over = s => s.spins >= MAX_SPINS || s.balance < BET;
+function replay(seed, table){ const rng = rngFrom(seed), s = newStats(); while (!over(s)) record(s, paidSpin(rng, table)); return s; }
+// 파이썬 simulate.py가 같은 난수로 낸 결과와 한 스핀도 다르지 않은지 확인
+function selfCheck(){
+  return Object.values(DATA.tables).map(t => {
+    const rng = rngFrom(DATA.check.seed); let total = 0, triggers = 0, digest = 0;
+    for (let i = 0; i < DATA.check.spins; i++) { const s = paidSpin(rng, t); total += s.total; triggers += s.rounds[0].trigger;
+      digest = (Math.imul(digest, 31) + s.total) >>> 0; }
+    return {name: t.name, total, triggers, digest, ok: total === t.check.total && triggers === t.check.triggers && digest === t.check.digest};
+  });
+}
+
+// ---- 화면 ----
+const $ = id => document.getElementById(id), fmt = n => n.toLocaleString('ko-KR');
+const FACE = {DRAGON:'龍',TIGER:'虎',CRANE:'鶴',TURTLE:'龜',WILD:'萬',SCATTER:'福'};
+const LABEL = {DRAGON:'용',TIGER:'호랑이',CRANE:'학',TURTLE:'거북',WILD:'WILD',SCATTER:'프리스핀'};
+const face = s => FACE[s] || s, label = s => LABEL[s] || s;
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let key = 'after', seed, rng, stats, stops, busy = false, auto = false, fast = false, run = 0;
+const wait = ms => new Promise(r => setTimeout(r, ms));
+const tile = s => `<div class="tile"><i class="${s}">${face(s)}${FACE[s] && (s==='WILD'||s==='SCATTER') ? `<small>${label(s)}</small>` : ''}</i></div>`;
+const visible = (r, stop) => [0,1,2].map(y => DATA.strips[r][(stop + y) % DATA.strips[r].length]);
+function drawStill(){ $('reels').innerHTML = stops.map((p, r) => `<div class="reel"><div>${visible(r, p).map(tile).join('')}</div></div>`).join(''); }
+
+function start(newSeed){
+  run++; busy = false; setAuto(false);
+  if (newSeed !== undefined) seed = newSeed >>> 0;
+  rng = rngFrom(seed); stats = newStats(); stops = [0, 3, 6, 9, 12];
+  document.body.classList.remove('free'); $('freebox').hidden = true; $('summary').hidden = true;
+  $('lines').innerHTML = ''; $('reels').classList.remove('dim'); drawStill();
+  show('', '돌리기를 눌러 시작하세요', ''); $('seedlabel').textContent = `릴 순서 번호 ${seed}`;
+  document.querySelectorAll('[data-table]').forEach(b => b.setAttribute('aria-pressed', b.dataset.table === key));
+  const t = DATA.tables[key], o = DATA.tables[key === 'after' ? 'before' : 'after'];
+  $('payname').textContent = `${t.name}표`;
+  $('pays').innerHTML = Object.keys(t.pays).map(s => `<tr><th><b class="${s}">${face(s)}</b> ${FACE[s] ? label(s) : ''}</th>${[3,4,5].map(n => `<td class="${t.pays[s][n] !== o.pays[s][n] ? 'chg' : ''}">${fmt(t.pays[s][n])}</td>`).join('')}</tr>`).join('')
+    + `<tr><th>福 프리스핀</th>${[3,4,5].map(n => `<td>${fmt(t.scatter[n] * BET)}</td>`).join('')}</tr>`;
+  update();
+}
+function show(kind, big, small){ $('result').className = 'result ' + kind; $('result').innerHTML = `<strong>${big}</strong><span>${small}</span>`; }
+function update(shown = stats.balance){
+  $('bal').textContent = fmt(shown); $('count').textContent = `${stats.spins} / ${MAX_SPINS}`;
+  const pct = n => stats.spins ? `${n}회 (${(n / stats.spins * 100).toFixed(1)}%)` : '0회';
+  $('stats').innerHTML = [['당첨', pct(stats.hits)], ['그중 이익이 난 당첨', pct(stats.profit)], ['최고 당첨', `${(stats.best / BET).toFixed(1)}배`], ['프리스핀 발동', `${stats.free}회`], ['최장 연속 미당첨', `${stats.longest}스핀`]].map(([a, b]) => `<tr><th>${a}</th><td>${b}</td></tr>`).join('');
+  const done = over(stats);
+  $('spin').disabled = $('auto').disabled = $('skip').disabled = done || busy && !auto; $('auto').disabled = done; $('spin').disabled = done || busy;
+}
+function setAuto(v){ auto = v; $('auto').setAttribute('aria-pressed', v); $('auto').textContent = v ? '자동 멈춤' : '자동'; }
+
+async function roll(next, id){
+  $('lines').innerHTML = ''; $('reels').classList.remove('dim');
+  const cols = [...$('reels').children];
+  cols.forEach((col, r) => {
+    const len = DATA.strips[r].length, n = 10 + r * 4, old = visible(r, stops[r]);
+    const mid = Array.from({length: n}, (_, i) => DATA.strips[r][(next[r] + 3 + i) % len]);
+    col.innerHTML = `<div>${[...visible(r, next[r]), ...mid, ...old].map(tile).join('')}</div>`;
+    if (!calm) col.firstChild.animate([{transform: `translateY(calc(var(--cell) * -${n + 3}))`}, {transform: 'none'}],
+      {duration: (fast ? 180 : 480) + r * (fast ? 40 : 170), easing: 'cubic-bezier(.2,.7,.25,1)'});
+  });
+  stops = next;
+  await wait(calm ? 120 : fast ? 360 : 1190);
+  if (id === run) drawStill();
+}
+function highlight(r){
+  if (!r.pay) return;
+  const cells = new Set(r.trigger ? r.scatters.map(c => c.join()) : []);
+  r.wins.forEach(w => { for (let i = 0; i < w.n; i++) cells.add([i, DATA.lines[w.index][i]].join()); });
+  $('reels').classList.add('dim');
+  [...$('reels').children].forEach((c, x) => [...c.firstChild.children].forEach((t, y) => t.classList.toggle('hit', cells.has([x, y].join()))));
+  $('lines').innerHTML = [...r.wins].sort((a, b) => b.pay - a.pay).slice(0, 3).map(w =>
+    `<polyline vector-effect="non-scaling-stroke" points="${DATA.lines[w.index].slice(0, w.n).map((y, x) => `${x*100+50},${y*100+88}`).join(' ')}"/>`).join('');
+}
+function describe(r){
+  const by = {}; r.wins.forEach(w => { const k = `${face(w.sym)} ${w.n}개`; (by[k] ??= {n:0, pay:0}).n++; by[k].pay += w.pay; });
+  const list = Object.entries(by).sort((a, b) => b[1].pay - a[1].pay).map(([k, v]) => `${k}${v.n > 1 ? ` x ${v.n}줄` : ''} ${fmt(v.pay)}`);
+  if (r.trigger) list.unshift(`福 ${r.scatters.length}개, 프리스핀 ${DATA.freeSpins}회 ${r.free ? '추가' : '획득'}`);
+  return list.slice(0, 4).join(' / ');
+}
+// 본전 미만 당첨을 큰 당첨처럼 보여주지 않는다
+function verdict(total){
+  const x = total / BET;
+  if (!total) return ['', '꽝'];
+  if (x < 1) return ['', `${fmt(total)} 회수 (${fmt(total - BET)})`];
+  if (x === 1) return ['', '본전'];
+  return [x >= 50 ? 'r-huge' : x >= 10 ? 'r-big' : 'r-gain', `+${fmt(total - BET)} 이익${x >= 10 ? ` (${x.toFixed(x % 1 ? 1 : 0)}배)` : ''}`];
+}
+async function spin(){
+  if (busy || over(stats)) return;
+  const id = run; busy = true;
+  const s = paidSpin(rng, DATA.tables[key]);
+  let shown = stats.balance - BET, won = 0; update(shown); show('', '&nbsp;', '&nbsp;');
+  for (const r of s.rounds) {
+    if (r.free) { document.body.classList.add('free'); $('freebox').hidden = false; $('free').textContent = `남은 ${r.left}회`; }
+    await roll(r.stops, id); if (id !== run) return;
+    highlight(r); won += r.pay; shown += r.pay; $('bal').textContent = fmt(shown);
+    if (s.rounds.length > 1) show(r.pay >= BET * 10 ? 'r-big' : r.pay ? 'r-gain' : '', r.free ? (r.pay ? `+${fmt(r.pay)}` : '&nbsp;') : '프리스핀!', `${describe(r) || '&nbsp;'}${r.free ? `<br>이번 프리스핀 누적 ${fmt(won)}` : ''}`);
+    else show(...verdict(s.total), describe(r) || '&nbsp;');
+    if (s.rounds.length > 1) { await wait(fast ? 260 : r.pay || !r.free ? 1100 : 300); if (id !== run) return; }
+  }
+  record(stats, s);
+  if (s.rounds.length > 1) { document.body.classList.remove('free'); $('freebox').hidden = true; show(...verdict(s.total), `프리스핀 ${s.rounds.length - 1}회 합계 ${fmt(s.total)}`); }
+  busy = false; update();
+  if (over(stats)) return finish();
+  if (auto) { await wait(fast ? 120 : s.total >= BET * 10 ? 1600 : s.total ? 700 : 250); if (id === run && auto) spin(); }
+}
+function finish(){
+  setAuto(false);
+  const res = {before: replay(seed, DATA.tables.before), after: replay(seed, DATA.tables.after)};
+  const b = res.before, a = res.after, end = s => s.spins < MAX_SPINS || s.balance < BET ? `${s.spins}스핀에 파산` : `${fmt(s.balance)} 남음`;
+  $('sumtitle').textContent = `${DATA.tables[key].name} 세션 종료: ${end(res[key])}`;
+  $('cmp').innerHTML = [['결과', end], ['당첨', s => `${s.hits}회`], ['이익이 난 당첨', s => `${s.profit}회`], ['정확히 본전', s => `${s.even}회`], ['최고 당첨', s => `${(s.best / BET).toFixed(1)}배`], ['프리스핀', s => `${s.free}회`], ['가장 많았을 때', s => fmt(Math.max(...s.series))]]
+    .map(([n, f]) => `<tr><th>${n}</th><td>${f(b)}</td><td>${f(a)}</td></tr>`).join('');
+  $('summary').hidden = false; chart(b.series, a.series); $('saved').textContent = '';
+  $('summary').scrollIntoView({behavior: calm ? 'auto' : 'smooth', block: 'nearest'});
+}
+function chart(b, a){
+  const W = Math.max(300, $('chart').clientWidth), H = W < 480 ? 240 : 300, L = 48, R = 76, T = 12, B = 34, top = Math.max(...a, ...b);
+  const step = [500, 1000, 2000, 5000, 10000, 20000, 50000].find(s => top / s <= 5) || 100000, max = Math.ceil(top / step) * step;
+  const x = i => L + i / MAX_SPINS * (W - L - R), y = v => H - B - v / max * (H - T - B);
+  const path = s => s.map((v, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)},${y(v).toFixed(1)}`).join('');
+  let ya = y(a.at(-1)), yb = y(b.at(-1));
+  if (x(b.length - 1) - x(a.length - 1) < 90 && x(a.length - 1) - x(b.length - 1) < 90 && Math.abs(ya - yb) < 18) { const m = Math.min(Math.max((ya + yb) / 2, T + 10), H - B - 12), up = ya <= yb ? -1 : 1; ya = m + up * 9; yb = m - up * 9; }
+  let g = ''; for (let v = 0; v <= max; v += step) g += `<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="#dde3df"/><text x="${L-8}" y="${y(v)+4}" text-anchor="end">${fmt(v)}</text>`;
+  for (let i = 0; i <= MAX_SPINS; i += 100) g += `<text x="${x(i)}" y="${H-10}" text-anchor="middle">${i}${i === MAX_SPINS ? '스핀' : ''}</text>`;
+  const ends = [[b, '--before', yb, '이전 배당'], [a, '--after', ya, '새 배당']];
+  $('chart').innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="두 배당표의 스핀별 남은 재화. 값은 옆 표에 있습니다.">${g}${ends.map(([s, c, ly, n]) =>
+    `<path d="${path(s)}" fill="none" stroke="var(${c})" stroke-width="2" stroke-linejoin="round"/><circle cx="${x(s.length-1)}" cy="${y(s.at(-1))}" r="4" fill="var(${c})" stroke="#fff" stroke-width="2"/><text x="${x(s.length-1)+9}" y="${ly+4}" style="fill:#191919">${n}</text>`).join('')}<line id="cross" y1="${T}" y2="${H-B}" stroke="#666" visibility="hidden"/></svg><div id="tip" hidden></div>`;
+  const svg = $('chart').firstChild;
+  svg.onpointermove = e => {
+    const box = svg.getBoundingClientRect(), i = Math.max(0, Math.min(MAX_SPINS, Math.round(((e.clientX - box.left) / box.width * W - L) / (W - L - R) * MAX_SPINS)));
+    const val = s => i < s.length ? fmt(s[i]) : '종료';
+    $('cross').setAttribute('x1', x(i)); $('cross').setAttribute('x2', x(i)); $('cross').setAttribute('visibility', 'visible');
+    $('tip').hidden = false; $('tip').innerHTML = `${i}스핀<br><span class="key" style="background:var(--before)"></span>이전 ${val(b)}<br><span class="key" style="background:var(--after)"></span>새 ${val(a)}`;
+    const px = x(i) / W * box.width; $('tip').style.left = (px > box.width * .6 ? px - $('tip').offsetWidth - 10 : px + 10) + 'px';
+  };
+  svg.onpointerleave = () => { $('tip').hidden = true; $('cross').setAttribute('visibility', 'hidden'); };
+}
+
+// ---- 조작과 기록 ----
+$('spin').onclick = spin;
+$('auto').onclick = () => { setAuto(!auto); if (auto) spin(); };
+$('fast').onclick = () => { fast = !fast; $('fast').setAttribute('aria-pressed', fast); $('fast').textContent = fast ? '보통 속도' : '빠르게'; };
+$('skip').onclick = () => { if (busy) return; while (!over(stats)) { const s = paidSpin(rng, DATA.tables[key]); stops = s.rounds.at(-1).stops; record(stats, s); } $('lines').innerHTML = ''; $('reels').classList.remove('dim'); drawStill(); show('', '세션 종료', '남은 스핀을 한 번에 계산했습니다'); update(); finish(); };
+$('newseed').onclick = () => start(crypto.getRandomValues(new Uint32Array(1))[0]);
+document.querySelectorAll('[data-table]').forEach(b => b.onclick = () => { key = b.dataset.table; start(); });
+addEventListener('keydown', e => { if (e.code === 'Space' && !/BUTTON|TEXTAREA|SELECT/.test(e.target.tagName)) { e.preventDefault(); spin(); } });
+document.querySelectorAll('select').forEach(s => s.innerHTML = '<option value="">선택</option>' + ['1 전혀 아니다','2 아니다','3 보통','4 그렇다','5 매우 그렇다'].map((t, i) => `<option value="${i+1}">${t}</option>`).join(''));
+const STORE = 'slot-playtest', logs = () => { try { return JSON.parse(localStorage.getItem(STORE)) || []; } catch { return []; } };
+$('form').onsubmit = e => {
+  e.preventDefault(); const f = Object.fromEntries(new FormData(e.target));
+  const row = {when: new Date().toLocaleString('ko-KR'), table: DATA.tables[key].name, build: DATA.hash, seed, spins: stats.spins, end: stats.balance, best: stats.best / BET, ...f};
+  try { localStorage.setItem(STORE, JSON.stringify([...logs(), row])); $('saved').textContent = `저장했습니다 (모두 ${logs().length}건)`; e.target.reset(); } catch { $('saved').textContent = '이 브라우저에서는 저장할 수 없습니다'; }
+};
+$('copy').onclick = async () => {
+  const L = logs(); if (!L.length) { $('saved').textContent = '저장된 기록이 없습니다'; return; }
+  const md = '| 시각 | 배당 | 릴 순서 | 스핀 | 남은 재화 | 최고 배수 | 터지는 맛 | 자주 옴 | 소모 속도 | 더 하고 싶음 | 메모 |\n|---|---|---|---:|---:|---:|---:|---:|---:|---:|---|\n' + L.map(r => `| ${[r.when, r.table, r.seed, r.spins, r.end, r.best.toFixed(1), r.big || '-', r.often || '-', r.drain || '-', r.again || '-', (r.memo || '').replace(/\s*\n\s*/g, ' ').replaceAll('|', '/')].join(' | ')} |`).join('\n');
+  try { await navigator.clipboard.writeText(md); $('saved').textContent = `${L.length}건을 표로 복사했습니다`; } catch { $('saved').textContent = '복사가 막혔습니다. 메모 칸의 글을 복사하세요'; $('form').memo.value = md; }
+};
+start(crypto.getRandomValues(new Uint32Array(1))[0]);
+</script>
+</body>
+</html>

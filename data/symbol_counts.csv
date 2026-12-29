@@ -1,0 +1,11 @@
+symbol,reel1,reel2,reel3,reel4,reel5
+WILD,0,1,1,1,0
+SCATTER,1,1,1,1,1
+DRAGON,2,4,4,2,2
+TIGER,2,5,4,3,3
+CRANE,3,4,4,3,4
+TURTLE,3,5,4,4,4
+A,4,4,4,4,4
+K,5,3,4,4,4
+Q,6,2,3,5,5
+J,6,3,3,5,5

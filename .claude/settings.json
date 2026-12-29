@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "allow": [
+      "Bash(python tools/verify.py *)",
+      "Bash(python tools/verify.py)",
+      "Bash(python tools/calc.py)",
+      "Bash(python tools/build_reels.py)",
+      "Bash(python tests/test_verify.py)"
+    ],
+    "ask": [
+      "Edit(/data/config.json)",
+      "Edit(/SPEC.md)",
+      "Edit(/tests/**)"
+    ],
+    "deny": [
+      "Edit(/results/**)",
+      "Edit(/data/reels.csv)",
+      "Bash(git push *)"
+    ]
+  },
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"$CLAUDE_PROJECT_DIR/tools/hook_verify.py\"",
+            "timeout": 60
+          }
+        ]
+      }
+    ]
+  }
+}
